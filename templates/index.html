@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>My Flask App</title>
+</head>
+<body>
+    <h1>Hello from the HTML Template!</h1>
+    <p>Flask is successfully rendering this page.</p>
+    <form action="/login" method="get">
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>
