@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='phi_search.css') }}">
+    <title>Search Patients</title>
+    
+</head>
+<body>
+    <h2>Search Patients by Postal Code</h2>
+    <a href="/dashboard">← Back to Dashboard</a>
+    <hr>
+
+    <form method="POST" style="margin-bottom: 20px;">
+        <label>Enter Postal Code:</label>
+        <input type="text" name="postal_code" value="{{ search_query }}" required placeholder="e.g. 00200">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if search_query %}
+    <h3>Results for Postal Code: {{ search_query }}</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Current Address</th>
+                <th>Postal Code</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row['ID'] }}</td>
+                <td>{{ row["Patient's Full Name"] }}</td>
+                <td>{{ row['Current Address'] }}</td>
+                <td>{{ row['Postal Code'] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: gray;">No patients found in this postal code area.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</body>
+</html>

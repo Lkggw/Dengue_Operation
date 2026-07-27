@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dengue Cases Map Location</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        .dashboard-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+        .sidebar {
+            width: 300px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+        .sidebar-header {
+            padding: 20px;
+            background-color: #e74c3c;
+            color: white;
+        }
+        .sidebar-header a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        .patient-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        .patient-card {
+            background: #f9f9f9;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #e74c3c;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .patient-card:hover {
+            background: #f1f1f1;
+            transform: translateX(4px);
+        }
+        .map-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .map-container {
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: white;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2 style="margin:0; font-size:1.4em;">Red Alert Zones</h2>
+                <a href="/dashboard">← Back to Dashboard</a>
+            </div>
+            <div class="patient-list">
+                {% for row in rows %}
+                <div class="patient-card" 
+                     data-address="{{ row['Current Address'] }}" 
+                     data-district="{{ row['District'] }}" 
+                     onclick="handleCardClick(this)">
+                    <strong style="color: #333;">{{ row.get("Patient's Full Name", "Unknown Patient") }}</strong><br>
+                    <span style="font-size: 0.85em; color: #666;">{{ row['Current Address'] }}</span>
+                </div>
+                {% else %}
+                <p style="text-align: center; color: gray; margin-top: 20px;">No records found.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="map-wrapper">
+            <div class="map-container">
+                <iframe 
+                    id="googleMapFrame"
+                    src="about:blank" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Reads from the DOM element data attributes cleanly
+        function handleCardClick(element) {
+            var address = element.getAttribute('data-address');
+            var district = element.getAttribute('data-district');
+            updateMap(address, district);
+        }
+
+        function updateMap(address, district) {
+            var mapIframe = document.getElementById('googleMapFrame');
+            
+            // Build a complete localized string to ensure the map drops the pin in the right country
+            var fullSearchString = address + ", " + district + ", Sri Lanka";
+            var encodedAddress = encodeURIComponent(fullSearchString);
+            
+            // FIXED: Using the clean, standard public Google Maps embed endpoint
+            // q = query address string, zoom = 15
+            mapIframe.src = "https://maps.google.com/maps?q=" + encodedAddress + "&z=15&output=embed";
+        }
+
+        // Auto-select the first record when the dashboard opens
+        window.onload = function() {
+            var firstCard = document.querySelector('.patient-card');
+            if (firstCard) {
+                firstCard.click();
+            }
+        };
+    </script>
+
+</body>
+</html>

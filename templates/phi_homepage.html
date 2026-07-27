@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='phi_homepage.css') }}">
+    <title>PHI Dashboard</title>
+   
+</head>
+<body>
+    <h1>Welcome to the PHI Portal, {{ user.username }}!</h1>
+    <p>Role: <span style="color: blue; font-weight: bold;">Public Health Inspector (PHI)</span></p>
+    <hr>
+
+    <h3>Field Tools</h3>
+    <div class="btn-container">
+        <a href="/phi/search" class="btn btn-search">🔍 Search Patients by Postal Code</a>
+        <a href="/phi/map" class="btn btn-map">📍 View Sri Lanka Dengue Map</a>
+    </div>
+    
+    <br><br><br>
+    <a href="/logout">Logout</a>
+</body>
+</html>

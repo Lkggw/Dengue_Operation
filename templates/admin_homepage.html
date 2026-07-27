@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_homepage.css') }}">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h1>Welcome to the Admin Portal, {{ user.username }}!</h1>
+    <p>Role: <span style="color: green; font-weight: bold;">Administrator</span></p>
+    <hr>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <p class="flash-msg {% if category=='error' %}error{% else %}success{% endif %}">{{ msg }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h3>Control Panel</h3>
+    <div class="btn-container">
+        <a href="/admin/add_user" class="btn btn-add">➕ Add New User</a>
+        <a href="/admin/view_data" class="btn btn-view">📊 Watch Google Form Data</a>
+    </div>
+
+    <br><br><br>
+    <a href="/logout">Logout</a>
+</body>
+</html>

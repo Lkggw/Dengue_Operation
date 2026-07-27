@@ -4,3 +4,4 @@ google-auth==2.30.0
 Flask-SQLAlchemy
 Flask-Login
 Werkzeug
+requests==2.32.3

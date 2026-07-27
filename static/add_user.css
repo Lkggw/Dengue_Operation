@@ -1,0 +1,210 @@
+:root {
+    --bg-color: #0d0f12;
+    --card-bg: #15181f;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent-glow: #00f2fe;
+    --accent-glow-alt: #4facfe;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --error-color: #ff4a5a;
+    --error-bg: rgba(255, 74, 90, 0.1);
+}
+
+/* Base resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    background-image: 
+        linear-gradient(rgba(0, 242, 254, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 254, 0.015) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+/* ==========================================================================
+   FORM CONTAINER CARD
+   ========================================================================== */
+.form-container {
+    background: var(--card-bg);
+    padding: 3rem 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    background: linear-gradient(135deg, var(--text-main) 50%, var(--accent-glow));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-color), transparent);
+    margin-bottom: 1.5rem;
+}
+
+/* Flash Messages */
+.flash-error {
+    background-color: var(--error-bg);
+    color: var(--error-color) !important;
+    border: 1px solid rgba(255, 74, 90, 0.15);
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   INPUTS, SELECTS, LABELS
+   ========================================================================== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem; /* Replaces manual <br> tags cleanly */
+}
+
+form div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Base style for inputs and select components */
+input[type="text"],
+input[type="password"],
+select {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    padding: 0.85rem 1rem !important;
+    color: var(--text-main) !important;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+    appearance: none; /* Clears default browser dropdown arrow */
+    -webkit-appearance: none;
+}
+
+/* Add custom tech arrow indicator for select dropdown */
+form div:has(select) {
+    position: relative;
+}
+
+form div:has(select)::after {
+    content: '▾';
+    position: absolute;
+    right: 1.25rem;
+    bottom: 0.75rem;
+    color: var(--text-muted);
+    pointer-events: none;
+    font-size: 1.1rem;
+}
+
+/* Custom dark thematic dropdown option wrappers */
+select option {
+    background-color: #15181f;
+    color: var(--text-main);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent-glow) !important;
+    background: rgba(0, 242, 254, 0.02) !important;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.25) !important;
+}
+
+/* ==========================================================================
+   FORM ACTIONS
+   ========================================================================== */
+.form-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    width: 100%;
+}
+
+.btn-save {
+    flex: 2;
+    padding: 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0d0f12 !important; 
+    background: linear-gradient(90deg, #00f2fe, #4facfe) !important;
+    border: none !important;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+}
+
+.btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+    filter: brightness(1.15);
+}
+
+.btn-cancel {
+    flex: 1.2;
+    padding: 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.btn-cancel:hover {
+    color: var(--text-main);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.02);
+    transform: translateY(-2px);
+}
+
+.btn-save:active,
+.btn-cancel:active {
+    transform: translateY(1px);
+}

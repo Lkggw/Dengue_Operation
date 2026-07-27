@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_user.css') }}">
+    <title>Add New User</title>
+</head>
+<body>
+    <h2>Create a New User Account</h2>
+    <hr>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <p style="color: red; font-weight: bold;">{{ messages[0][1] }}</p>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <div>
+            <label>Username:</label><br>
+            <input type="text" name="username" required autocomplete="off">
+        </div>
+        <br>
+        <div>
+            <label>Password:</label><br>
+            <input type="password" name="password" required>
+        </div>
+        <br>
+        <div>
+            <label>Account Role:</label><br>
+            <select name="role" required>
+                <option value="phi">Public Health Inspector (PHI)</option>
+                <option value="admin">Administrator</option>
+            </select>
+        </div>
+        <br>
+        <button type="submit" style="padding: 8px 16px; background-color: #2ecc71; color: white; border: none; border-radius: 4px; cursor: pointer;">Save User</button>
+        <a href="/dashboard" style="margin-left: 10px;">Cancel</a>
+    </form>
+</body>
+</html>

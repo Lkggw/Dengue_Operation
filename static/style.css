@@ -1,16 +1,17 @@
-/* Reset & Base Setup */
+/* Custom properties for a cohesive cyberpunk/minimalist theme */
 :root {
-    --bg-color: #f8f9fa;
-    --card-bg: #ffffff;
-    --text-main: #2d3748;
-    --text-muted: #718096;
-    --accent: #2b6cb0;
-    --accent-hover: #1a202c;
-    --error-color: #e53e3e;
-    --border: #e2e8f0;
-    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --bg-color: #0d0f12;
+    --card-bg: #15181f;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent-glow: #00f2fe;
+    --accent-glow-alt: #4facfe;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --error-color: #ff4a5a;
+    --error-bg: rgba(255, 74, 90, 0.1);
 }
 
+/* Base resets */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -18,106 +19,232 @@
 }
 
 body {
-    font-family: var(--font);
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-color);
     color: var(--text-main);
+    min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
-    padding: 1.5rem;
+    padding: 6rem 1.5rem 2rem 1.5rem; /* Padding prevents navbar from overlapping card */
+    background-image: 
+        linear-gradient(rgba(0, 242, 254, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 254, 0.015) 1px, transparent 1px);
+    background-size: 30px 30px;
 }
 
-/* Center Card Container */
+/* ==========================================================================
+   FIXED NAVBAR
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 3rem;
+    background: rgba(21, 24, 31, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.nav-brand {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: var(--text-main);
+}
+
+.nav-brand span {
+    color: var(--accent-glow);
+    margin-right: 0.25rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-glow), var(--accent-glow-alt));
+    transition: width 0.3s ease;
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.nav-item:hover {
+    color: var(--accent-glow);
+}
+
+.nav-item:hover::after {
+    width: 100%;
+}
+
+/* ==========================================================================
+   CENTRAL LOGIN CONTAINER CARD
+   ========================================================================== */
 .login-container {
     background: var(--card-bg);
-    padding: 2.5rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    padding: 3rem 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
 }
 
-h2 {
-    font-size: 1.5rem;
-    font-weight: 600;
+h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--text-main) 40%, var(--accent-glow));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     text-align: center;
-    letter-spacing: -0.01em;
 }
 
 /* Flash Messages */
-p[style*="color: red"], .error-message {
-    color: var(--error-color) !important;
-    font-size: 0.875rem;
-    background-color: #fff5f5;
-    padding: 0.75rem;
+.flash-error {
+    background-color: var(--error-bg);
+    color: var(--error-color);
+    border: 1px solid rgba(255, 74, 90, 0.2);
+    padding: 0.75rem 1rem;
     border-radius: 6px;
-    margin-bottom: 1.25rem;
-    border-left: 4px solid var(--error-color);
-    text-align: left;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 500;
 }
 
-/* Form Layout */
+/* ==========================================================================
+   INPUTS AND LABELS
+   ========================================================================== */
 form {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.25rem; /* Generates perfect vertical layout spacing automatically */
 }
 
-/* Remove manual <br> spacers from layout */
-br {
-    display: none;
-}
-
-div {
+form div {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
 label {
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: 0.8rem;
     color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
-input {
-    font-family: var(--font);
-    font-size: 0.95rem;
-    padding: 0.75rem;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background-color: #fff;
-    color: var(--text-main);
-    transition: border-color 0.2s, box-shadow 0.2s;
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    padding: 0.85rem 1rem !important;
+    color: var(--text-main) !important;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
     outline: none;
+    border-color: var(--accent-glow) !important;
+    background: rgba(0, 242, 254, 0.02) !important;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.25) !important;
 }
 
-input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+/* ==========================================================================
+   BUTTON STRATEGY (SIDE-BY-SIDE BUTTONS)
+   ========================================================================== */
+.form-actions {
+    display: flex !important;
+    flex-direction: row !important; /* Locks them side-by-side */
+    gap: 1rem;
+    margin-top: 0.75rem;
+    width: 100%;
 }
 
-/* Button Configuration */
-button {
-    font-family: var(--font);
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #fff;
-    background-color: var(--accent);
-    border: none;
-    border-radius: 6px;
-    padding: 0.85rem;
+/* Neon Glow Submit Button */
+.btn-submit {
+    flex: 2; /* Allocates proportionally more width to the active button */
+    padding: 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0d0f12 !important; 
+    background: linear-gradient(90deg, #00f2fe, #4facfe) !important;
+    border: none !important;
+    border-radius: 8px;
     cursor: pointer;
-    margin-top: 0.5rem;
-    transition: background-color 0.15s, transform 0.1s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
 }
 
-button:hover {
-    background-color: var(--accent-hover);
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+    filter: brightness(1.15);
 }
 
-button:active {
-    transform: scale(0.99);
+/* High-Tech Outline Secondary Button */
+.btn-secondary {
+    flex: 1.2;
+    padding: 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+    color: var(--text-main);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.02);
+    transform: translateY(-2px);
+}
+
+.btn-submit:active,
+.btn-secondary:active {
+    transform: translateY(1px);
 }

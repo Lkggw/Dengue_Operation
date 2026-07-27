@@ -1,0 +1,224 @@
+/* Core sci-fi application theme variables */
+:root {
+    --bg-color: #0d0f12;
+    --card-bg: #15181f;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent-glow: #00f2fe;
+    --accent-glow-alt: #4facfe;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --table-header-bg: #1c202b;
+}
+
+/* Base resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-image: 
+        linear-gradient(rgba(0, 242, 254, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 254, 0.015) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+/* ==========================================================================
+   MAIN LAYOUT CONTAINER CARD
+   ========================================================================== */
+.search-container {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 900px;
+    display: block; /* Forces structure layout flow downwards */
+}
+
+/* Header Section Utilities */
+.header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    width: 100%;
+}
+
+h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--text-main) 60%, var(--accent-glow));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.back-link {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.back-link:hover {
+    color: var(--accent-glow);
+    border-color: rgba(0, 242, 254, 0.3);
+    background: rgba(0, 242, 254, 0.02);
+    transform: translateX(-3px);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-color), transparent);
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+/* ==========================================================================
+   INLINE FILTER SEARCH FORM
+   ========================================================================== */
+.search-form {
+    display: flex !important;
+    align-items: flex-end !important;
+    flex-direction: row !important;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    background: rgba(255, 255, 255, 0.01);
+    padding: 1.25rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    width: 100%;
+}
+
+.search-form .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1; /* Maximizes input box width cleanly */
+}
+
+label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: block;
+}
+
+input[type="text"] {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px !important;
+    padding: 0.8rem 1rem !important;
+    color: var(--text-main) !important;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent-glow) !important;
+    background: rgba(0, 242, 254, 0.01) !important;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.2) !important;
+}
+
+/* Search Submit Button */
+.btn-submit {
+    padding: 0.8rem 1.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #0d0f12;
+    background: linear-gradient(90deg, #00f2fe, #4facfe);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    height: 46px; /* Explicitly targets exact viewport input row matching height */
+}
+
+.btn-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+    filter: brightness(1.1);
+}
+
+/* ==========================================================================
+   RESULTS GRAPH / TABLE
+   ========================================================================== */
+h3 {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    width: 100%;
+    display: block;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+th, td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--table-header-bg);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 2px solid rgba(0, 242, 254, 0.15);
+}
+
+tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.01);
+}
+
+tr:hover {
+    background-color: rgba(0, 242, 254, 0.01);
+}
+
+.no-records {
+    text-align: center !important;
+    color: var(--text-muted) !important;
+    font-style: italic;
+    padding: 2.5rem !important;
+}

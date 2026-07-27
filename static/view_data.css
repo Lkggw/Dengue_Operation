@@ -1,0 +1,142 @@
+:root {
+    --bg-color: #0d0f12;
+    --card-bg: #15181f;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent-glow: #00f2fe;
+    --accent-glow-alt: #4facfe;
+    --border-color: rgba(255, 255, 255, 0.06);
+    --table-header-bg: #1c202b;
+}
+
+/* Base resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 3rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Aligns table from top if row list gets long */
+    background-image: 
+        linear-gradient(rgba(0, 242, 254, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 254, 0.015) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+/* ==========================================================================
+   WIDER LOG DISPLAY CARD
+   ========================================================================== */
+.data-container {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 1000px; /* Expands width dynamically to comfortably contain tables */
+}
+
+/* Header Utilities */
+.header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--text-main) 60%, var(--accent-glow));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Navigation Element Back Action */
+.back-link {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.back-link:hover {
+    color: var(--accent-glow);
+    border-color: rgba(0, 242, 254, 0.3);
+    background: rgba(0, 242, 254, 0.02);
+    transform: translateX(-3px);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-color), transparent);
+    margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   FUTURISTIC LOG DATA SHEET (TABLE)
+   ========================================================================== */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto; /* Ensures phone responsiveness if columns overflow */
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+th, td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--table-header-bg);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 2px solid rgba(0, 242, 254, 0.2);
+}
+
+/* Alternate Row Tinting */
+tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.01);
+}
+
+tr:hover {
+    background-color: rgba(0, 242, 254, 0.02);
+    transition: background-color 0.2s ease;
+}
+
+/* Highlight No-Data State text safely */
+.no-records {
+    text-align: center !important;
+    color: var(--text-muted) !important;
+    font-style: italic;
+    padding: 2.5rem !important;
+}

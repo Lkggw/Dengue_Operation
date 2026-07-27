@@ -1,0 +1,181 @@
+/* Core themed global variables */
+:root {
+    --bg-color: #0d0f12;
+    --card-bg: #15181f;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent-glow: #00f2fe;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --error-color: #ff4a5a;
+    --error-bg: rgba(255, 74, 90, 0.08);
+}
+
+/* Base resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-image: 
+        linear-gradient(rgba(0, 242, 254, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 254, 0.015) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+/* ==========================================================================
+   MAIN LAYOUT CONTAINER BLOCK
+   ========================================================================== */
+.map-dashboard-container {
+    width: 100%;
+    max-width: 1300px;
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Header Elements Group */
+.header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--text-main) 60%, var(--accent-glow));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.back-link {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.back-link:hover {
+    color: var(--accent-glow);
+    border-color: rgba(0, 242, 254, 0.3);
+    background: rgba(0, 242, 254, 0.02);
+    transform: translateX(-3px);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-color), transparent);
+    margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   SIDE-BY-SIDE INTEGRATED SYSTEM GRID
+   ========================================================================== */
+.dashboard-grid {
+    display: flex;
+    gap: 2rem;
+    width: 100%;
+}
+
+/* Left-side Map Frame Container Wrapper */
+.map-frame-wrapper {
+    flex: 2.5; /* Takes up most of the layout viewport grid space */
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    background: #101216;
+    height: 550px;
+}
+
+/* Map frame component element styling */
+.map-frame-wrapper iframe, 
+.map-frame-wrapper div#map {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: grayscale(0.1) invert(0.05); /* Optional micro-toning for futuristic dark maps */
+}
+
+/* Right-side Red Alert Sidebar Feed */
+.alert-sidebar {
+    flex: 1.2;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-height: 550px;
+    overflow-y: auto; /* Adds a clean scrollbar inside if items list grows */
+}
+
+h3.sidebar-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--error-color);
+    border-left: 3px solid var(--error-color);
+    padding-left: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Dynamic Alert Location Feed Cards */
+.alert-card {
+    background: rgba(255, 74, 90, 0.02);
+    border: 1px solid rgba(255, 74, 90, 0.1);
+    border-radius: 8px;
+    padding: 1.25rem;
+    transition: all 0.25s ease;
+}
+
+.alert-card:hover {
+    background: var(--error-bg);
+    border-color: rgba(255, 74, 90, 0.25);
+    transform: translateY(-2px);
+}
+
+.alert-location {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.alert-link {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    word-break: break-all; /* Prevents long dynamic hyperlinks from breaking layout bounds */
+    display: inline-block;
+    transition: color 0.2s ease;
+}
+
+.alert-link:hover {
+    color: var(--accent-glow);
+}
